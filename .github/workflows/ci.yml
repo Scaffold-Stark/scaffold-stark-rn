@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+  rn:
+    name: RN app (install, lint, test)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: yarn
+
+      - name: Enable Corepack (uses the yarnPath pinned in .yarnrc.yml)
+        run: corepack enable
+
+      - name: Install dependencies (lockfile must resolve unchanged)
+        run: yarn install --immutable
+
+      - name: Lint the RN app
+        run: yarn workspace @ss-rn/rn lint
+
+      - name: Run RN unit tests
+        run: yarn workspace @ss-rn/rn test
+
+  contracts:
+    name: Cairo contracts (scarb build, snforge test)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: yarn
+
+      - name: Enable Corepack (uses the yarnPath pinned in .yarnrc.yml)
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Install scarb
+        uses: software-mansion/setup-scarb@v1
+        with:
+          tool-versions: ./.tool-versions
+          scarb-lock: ./packages/snfoundry/contracts/Scarb.lock
+
+      - name: Install snfoundry
+        uses: foundry-rs/setup-snfoundry@v3
+        with:
+          tool-versions: ./.tool-versions
+
+      - name: Build contracts
+        run: scarb build
+        working-directory: ./packages/snfoundry/contracts
+
+      - name: Run contract tests
+        run: yarn test
