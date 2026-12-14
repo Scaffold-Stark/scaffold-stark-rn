@@ -47,9 +47,9 @@ The smart contract workspace (`packages/snfoundry`) is shared — if you've used
 
 | Tool | Version | Purpose |
 |------|---------|---------|
-| [Scarb](https://docs.swmansion.com/scarb/) | 2.16.0 | Cairo package manager and build toolchain |
-| [Starknet Foundry](https://foundry-rs.github.io/starknet-foundry/) | 0.57.0 | Testing and deployment toolchain |
-| [Starknet Devnet](https://0xspaceshard.github.io/starknet-devnet/) | 0.7.2 | Local Starknet node |
+| [Scarb](https://docs.swmansion.com/scarb/) | 2.22.0 | Cairo package manager and build toolchain |
+| [Starknet Foundry](https://foundry-rs.github.io/starknet-foundry/) | 0.65.0 | Testing and deployment toolchain |
+| [Starknet Devnet](https://0xspaceshard.github.io/starknet-devnet/) | 0.12.0 | Local Starknet node |
 | [asdf](https://asdf-vm.com/) | Latest | Version manager for the above tools |
 
 Install all Starknet tools at once with [starkup](https://github.com/software-mansion/starkup):
@@ -71,21 +71,21 @@ This reads `.tool-versions` in the repo root and installs the correct Scarb, Sta
 
 ```sh
 # Scarb
-asdf install scarb 2.16.0 && asdf set scarb 2.16.0
+asdf install scarb 2.22.0 && asdf set scarb 2.22.0
 
 # Starknet Foundry
-asdf install starknet-foundry 0.57.0 && asdf set starknet-foundry 0.57.0
+asdf install starknet-foundry 0.65.0 && asdf set starknet-foundry 0.65.0
 
 # Starknet Devnet
-asdf install starknet-devnet 0.7.2 && asdf set starknet-devnet 0.7.2
+asdf install starknet-devnet 0.12.0 && asdf set starknet-devnet 0.12.0
 ```
 
 Verify:
 
 ```sh
-scarb --version          # 2.16.0
-snforge --version        # 0.57.0
-starknet-devnet --version # 0.7.2
+scarb --version          # 2.22.0
+snforge --version        # 0.65.0
+starknet-devnet --version # 0.12.0
 ```
 
 </details>
